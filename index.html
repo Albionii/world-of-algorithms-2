@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>World of Algorithms</title>
+  <link rel="stylesheet" href="assets/app.css" />
+
+  <style>
+    /* ——— Splash loader ——— */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(ellipse at center, #0e1325 0%, #05070d 70%);
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 800ms ease-out;
+    }
+
+    #splash.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #splash .splash-brand {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16%;
+      text-align: center;
+      pointer-events: none;
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: #f3efe5;
+      opacity: 0;
+      animation: splashFadeIn 900ms ease-out 2200ms forwards;
+    }
+
+    #splash .splash-brand__title {
+      font-style: italic;
+      font-weight: 300;
+      font-size: 4.2rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    #splash .splash-brand__sub {
+      display: block;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 1.0rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 229, 0.45);
+    }
+
+    #splash .splash-skip {
+      position: absolute;
+      right: 22px;
+      top: 22px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 229, 0.5);
+      border: 1px solid rgba(243, 239, 229, 0.25);
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
+      animation: splashFadeIn 600ms ease-out 1400ms forwards;
+    }
+
+    #splash .splash-skip:hover {
+      color: #f3efe5;
+      border-color: rgba(243, 239, 229, 0.6);
+    }
+
+    @keyframes splashFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <div id="splash" aria-hidden="true">
+    <canvas></canvas>
+    <button class="splash-skip" type="button">Skip ✕</button>
+    <div class="splash-brand">
+      <h1 class="splash-brand__title">World of Algorithms</h1>
+      <span class="splash-brand__sub">visualised</span>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script type="text/babel" src="src/tweaks-panel.jsx"></script>
+  <script type="text/babel" src="src/graph.jsx"></script>
+
+  <script type="text/babel" src="src/algorithms/shared.jsx"></script>
+  <script type="text/babel" src="src/algorithms/bfs.jsx"></script>
+  <script type="text/babel" src="src/algorithms/dfs.jsx"></script>
+  <script type="text/babel" src="src/algorithms/connected-components.jsx"></script>
+  <script type="text/babel" src="src/algorithms/topological.jsx"></script>
+  <script type="text/babel" src="src/algorithms/dijkstra.jsx"></script>
+  <script type="text/babel" src="src/algorithms/astar.jsx"></script>
+  <script type="text/babel" src="src/algorithms/bellman-ford.jsx"></script>
+  <script type="text/babel" src="src/algorithms/kruskal.jsx"></script>
+  <script type="text/babel" src="src/algorithms/prim-lazy.jsx"></script>
+  <script type="text/babel" src="src/algorithms/prim-eager.jsx"></script>
+  <script type="text/babel" src="src/algorithms/boyer-moore.jsx"></script>
+  <script type="text/babel" src="src/algorithms/kmp.jsx"></script>
+  <script type="text/babel" src="src/algorithms/rabin-karp.jsx"></script>
+
+  <script type="text/babel" src="src/algorithms/tst.jsx"></script>
+  <script type="text/babel" src="src/algorithms/huffman.jsx"></script>
+  <script type="text/babel" src="src/algorithms/lzw.jsx"></script>
+  <script type="text/babel" src="src/algorithms/nfa.jsx"></script>
+
+  <script type="text/babel" src="src/panels.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+  <script type="text/babel" src="src/tweaks-host.jsx"></script>
+
+  <script>
+    /* World of Algorithms — splash loader (one-shot) */
+    (function () {
+      const splash = document.getElementById('splash');
+      if (!splash) return;
+      const canvas = splash.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        W = splash.clientWidth; H = splash.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // ——— Logo constellation (positions traced from the WOA logo, 520×380) ———
+      const LOGO_W = 520, LOGO_H = 380;
+      const NODES = [
+        { id: 'a', x: 140, y: 130, r: 11 },  // upper-left
+        { id: 'b', x: 395, y: 75, r: 17 },  // top-right (large)
+        { id: 'c', x: 265, y: 200, r: 12 },  // center
+        { id: 'd', x: 50, y: 305, r: 10 },  // bottom-left
+        { id: 'e', x: 395, y: 305, r: 17 },  // bottom-right (large)
+      ];
+      const EDGES = [
+        ['a', 'c'],
+        ['a', 'd'],
+        ['c', 'b'],
+        ['c', 'e'],
+        ['b', 'e'],
+      ];
+
+      function layout() {
+        const margin = Math.min(W, H) * 0.46;
+        const k = Math.min(margin / LOGO_W, margin / LOGO_H);
+        const ox = W / 2 - (LOGO_W / 2) * k;
+        const oy = H / 2 - (LOGO_H / 2) * k - H * 0.04;
+        return NODES.map(n => ({
+          ...n,
+          px: ox + n.x * k,
+          py: oy + n.y * k,
+          pr: Math.max(4, n.r * k * 0.9),
+        }));
+      }
+      let placedNodes = layout();
+      window.addEventListener('resize', () => { placedNodes = layout(); });
+
+      // ——— Background stars ———
+      let stars = [];
+      function seedStars() {
+        const STAR_COUNT = Math.max(120, Math.floor(W * H / 6000));
+        stars = [];
+        for (let i = 0; i < STAR_COUNT; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.2 + 0.2,
+            base: 0.3 + Math.random() * 0.5,
+            twPhase: Math.random() * Math.PI * 2,
+            twSpeed: 0.6 + Math.random() * 1.4,
+            hue: Math.random() < 0.06 ? 'warm' : 'cool',
+          });
+        }
+      }
+      seedStars();
+      window.addEventListener('resize', seedStars);
+
+      // ——— Occasional shooting star ———
+      let shooting = null;
+      let nextShoot = 600 + Math.random() * 1000;
+
+      // ——— Schedule ———
+      const T_HERO_START = 400;
+      const T_HERO_STEP = 180;
+      const T_EDGE_START = T_HERO_START + NODES.length * T_HERO_STEP + 120;
+      const T_EDGE_STEP = 220;
+      const T_HOLD = T_EDGE_START + EDGES.length * T_EDGE_STEP + 700;
+      const T_FADE = T_HOLD + 500;
+      const T_END = T_FADE + 800;
+
+      let start = performance.now();
+      let skipped = false;
+      let endedHandlerCalled = false;
+
+      function endSplash() {
+        if (endedHandlerCalled) return;
+        endedHandlerCalled = true;
+        splash.classList.add('is-fading');
+        setTimeout(() => { if (splash.parentNode) splash.remove(); }, 1200);
+      }
+
+      function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+      function easeOut(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3); }
+
+      function frame(now) {
+        const t = now - start;
+        const tt = skipped ? T_END : t;
+        ctx.clearRect(0, 0, W, H);
+
+        // ——— Background stars ———
+        for (const s of stars) {
+          const tw = 0.6 + 0.4 * Math.sin(t * 0.001 * s.twSpeed + s.twPhase);
+          const a = s.base * tw * (1 - Math.min(1, Math.max(0, (tt - T_FADE) / (T_END - T_FADE))));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue === 'warm'
+            ? `rgba(255, 224, 188, ${a})`
+            : `rgba(220, 230, 255, ${a})`;
+          ctx.fill();
+        }
+
+        // ——— Occasional shooting star ———
+        if (!shooting && t > nextShoot && t < T_HOLD) {
+          shooting = {
+            x: Math.random() * W * 0.6,
+            y: Math.random() * H * 0.35 + 20,
+            vx: 0.9 + Math.random() * 0.5,
+            vy: 0.3 + Math.random() * 0.2,
+            life: 0,
+            len: 80 + Math.random() * 60,
+          };
+          nextShoot = t + 2200 + Math.random() * 2400;
+        }
+        if (shooting) {
+          shooting.life += 16;
+          shooting.x += shooting.vx * 6;
+          shooting.y += shooting.vy * 6;
+          const grad = ctx.createLinearGradient(
+            shooting.x, shooting.y,
+            shooting.x - shooting.len * shooting.vx, shooting.y - shooting.len * shooting.vy
+          );
+          grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(shooting.x, shooting.y);
+          ctx.lineTo(shooting.x - shooting.len * shooting.vx, shooting.y - shooting.len * shooting.vy);
+          ctx.stroke();
+          if (shooting.life > 900 || shooting.x > W + 100 || shooting.y > H + 100) {
+            shooting = null;
+          }
+        }
+
+        // ——— Edges (drawn under nodes) ———
+        for (let i = 0; i < EDGES.length; i++) {
+          const startT = T_EDGE_START + i * T_EDGE_STEP;
+          const elapsed = tt - startT;
+          if (elapsed < 0) continue;
+          const dur = 600;
+          const p = easeOut(elapsed / dur);
+          const [aId, bId] = EDGES[i];
+          const a = placedNodes.find(n => n.id === aId);
+          const b = placedNodes.find(n => n.id === bId);
+          if (!a || !b) continue;
+          const ex = a.px + (b.px - a.px) * p;
+          const ey = a.py + (b.py - a.py) * p;
+
+          const fadeOut = Math.max(0, Math.min(1, (tt - T_FADE) / (T_END - T_FADE)));
+          const alpha = 0.85 * (1 - fadeOut);
+
+          ctx.strokeStyle = `rgba(255, 232, 200, ${alpha * 0.35})`;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(a.px, a.py);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(247, 240, 226, ${alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(a.px, a.py);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          // travelling spark at drawing tip
+          if (p < 1) {
+            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            ctx.beginPath();
+            ctx.arc(ex, ey, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // ——— Hero stars (logo nodes) ———
+        for (let i = 0; i < placedNodes.length; i++) {
+          const n = placedNodes[i];
+          const startT = T_HERO_START + i * T_HERO_STEP;
+          const elapsed = tt - startT;
+          const ignite = ease(elapsed / 700);
+
+          const preA = 0.25 + 0.25 * Math.sin(t * 0.003 + i);
+          const fadeOut = Math.max(0, Math.min(1, (tt - T_FADE) / (T_END - T_FADE)));
+          const alpha = (preA * (1 - ignite) + ignite) * (1 - fadeOut);
+          const r = 1.2 + ignite * (n.pr - 1.2);
+
+          const haloR = r * (2.2 + 1.6 * ignite);
+          const g = ctx.createRadialGradient(n.px, n.py, 0, n.px, n.py, haloR);
+          g.addColorStop(0, `rgba(255, 248, 220, ${0.55 * alpha})`);
+          g.addColorStop(0.45, `rgba(255, 232, 180, ${0.15 * alpha})`);
+          g.addColorStop(1, `rgba(255, 232, 180, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(n.px, n.py, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(255, 255, 245, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(n.px, n.py, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // cross-sparkle once fully ignited
+          if (ignite > 0.7) {
+            const sp = (ignite - 0.7) / 0.3;
+            const reach = r * (1.6 + 1.2 * Math.sin(t * 0.004 + i));
+            ctx.strokeStyle = `rgba(255, 250, 230, ${0.7 * alpha * sp})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(n.px - reach, n.py); ctx.lineTo(n.px + reach, n.py);
+            ctx.moveTo(n.px, n.py - reach); ctx.lineTo(n.px, n.py + reach);
+            ctx.stroke();
+          }
+        }
+
+        if (tt < T_END) {
+          requestAnimationFrame(frame);
+        } else {
+          endSplash();
+        }
+      }
+      requestAnimationFrame(frame);
+
+      function skip() {
+        if (skipped) return;
+        skipped = true;
+        endSplash();
+      }
+      splash.addEventListener('click', skip);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip();
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
