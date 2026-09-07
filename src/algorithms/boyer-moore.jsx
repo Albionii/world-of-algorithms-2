@@ -25,7 +25,12 @@ public int search(String txt) {
 
 function runBoyerMoore({ text, pattern }) {
   const M = pattern.length, N = text.length;
-  const right = new Array(256).fill(-1);
+  // alphabet size — cover every character actually present so a lookup
+  // never falls into an unset (undefined) slot and produces NaN skips
+  let maxCode = 255;
+  for (let k = 0; k < M; k++) maxCode = Math.max(maxCode, pattern.charCodeAt(k));
+  for (let k = 0; k < N; k++) maxCode = Math.max(maxCode, text.charCodeAt(k));
+  const right = new Array(maxCode + 1).fill(-1);
   for (let j = 0; j < M; j++) right[pattern.charCodeAt(j)] = j;
 
   const steps = [];

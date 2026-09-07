@@ -98,12 +98,15 @@ function GraphCanvas({
   function onSvgPointerMove(e) {
     if (!drag) return;
     const p = svgPt(e);
+    // clamp to the current viewport (in world coords), not the raw pixel size,
+    // so panning/zooming doesn't leave nodes stuck in the original unpanned rect
+    const vbW = size.w / view.k, vbH = size.h / view.k;
     setGraph(g => ({
       ...g,
       nodes: g.nodes.map(n => n.id === drag.id ? {
         ...n,
-        x: Math.max(NODE_R, Math.min(size.w - NODE_R, p.x - drag.offsetX)),
-        y: Math.max(NODE_R, Math.min(size.h - NODE_R, p.y - drag.offsetY)),
+        x: Math.max(view.x + NODE_R, Math.min(view.x + vbW - NODE_R, p.x - drag.offsetX)),
+        y: Math.max(view.y + NODE_R, Math.min(view.y + vbH - NODE_R, p.y - drag.offsetY)),
       } : n),
     }));
   }

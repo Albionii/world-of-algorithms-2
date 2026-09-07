@@ -17,7 +17,12 @@ const LZW_CODE = `public static void compress() {
 }`;
 
 function runLZW({ text }) {
-  const R = 256;
+  // alphabet size — cover every character actually present, so every
+  // single char in `text` always has an initial code (else compression
+  // emits `undefined` codes for anything outside plain Latin-1)
+  let maxCode = 255;
+  for (let k = 0; k < text.length; k++) maxCode = Math.max(maxCode, text.charCodeAt(k));
+  const R = maxCode + 1;
   const steps = [];
 
   const codeTable = {};

@@ -560,18 +560,18 @@ function InfoModal({ onClose }) {
             <ul className="help-list">
               <li><span className="help-key"><span className="k">play</span> / <span className="k">pause</span></span><span>Run the algorithm at the chosen speed</span></li>
               <li><span className="help-key">step <span className="k">←</span> / <span className="k">→</span></span><span>Advance one instruction at a time, like a debugger</span></li>
-              <li><span className="help-key">progress bar</span><span>Click anywhere to jump to that step</span></li>
-              <li><span className="help-key">speed pill</span><span>0.5× to 4×</span></li>
+              <li><span className="help-key"><span className="k">progress bar</span></span><span>Click anywhere to jump to that step</span></li>
+              <li><span className="help-key"><span className="k">speed pill</span></span><span>0.5× to 4×</span></li>
             </ul>
           </section>
 
           <section className="help-sec">
             <h3 className="help-sec__title">§ Reading the visualisation</h3>
             <ul className="help-list">
-              <li><span className="help-key"><span style={{ display: 'inline-block', width: 18, height: 3, background: 'var(--tree)', verticalAlign: 'middle' }}></span> thick black</span><span>Edge in the current tree / MST / SPT</span></li>
-              <li><span className="help-key"><span style={{ display: 'inline-block', width: 18, height: 3, background: 'var(--active)', verticalAlign: 'middle' }}></span> orange</span><span>Edge currently being relaxed / examined</span></li>
-              <li><span className="help-key"><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: '50%', border: '2px solid var(--accent)', verticalAlign: 'middle' }}></span> red ring</span><span>Source vertex (or target, dashed)</span></li>
-              <li><span className="help-key">tag under node</span><span><code>distTo[v]</code> or component <code>id[v]</code> depending on algorithm</span></li>
+              <li><span className="help-key"><span style={{ display: 'inline-block', width: 18, height: 3, background: 'var(--tree)' }}></span> thick black</span><span>Edge in the current tree / MST / SPT</span></li>
+              <li><span className="help-key"><span style={{ display: 'inline-block', width: 18, height: 3, background: 'var(--active)' }}></span> orange</span><span>Edge currently being relaxed / examined</span></li>
+              <li><span className="help-key"><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: '50%', border: '2px solid var(--accent)' }}></span> red ring</span><span>Source vertex (or target, dashed)</span></li>
+              <li><span className="help-key"><span className="k">tag</span> under node</span><span><code>distTo[v]</code> or component <code>id[v]</code> depending on algorithm</span></li>
             </ul>
           </section>
 
@@ -579,7 +579,7 @@ function InfoModal({ onClose }) {
             <h3 className="help-sec__title">§ Advanced &amp; Tweaks</h3>
             <ul className="help-list">
               <li><span className="help-key"><span className="k">Advanced</span></span><span>Open the Java code drawer — active line highlights as the algorithm runs</span></li>
-              <li><span className="help-key">Tweaks panel</span><span>Toggle directed / undirected, weighted / unweighted, light / dark, speed</span></li>
+              <li><span className="help-key"><span className="k">Tweaks</span> panel</span><span>Toggle directed / undirected, weighted / unweighted, light / dark, speed</span></li>
               <li><span className="help-key"><span className="k">Random</span></span><span>Generate a new random 8-vertex graph</span></li>
             </ul>
           </section>

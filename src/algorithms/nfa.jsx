@@ -46,7 +46,9 @@ function buildNFAEps(regex) {
     } else if (regex[i] === ')') {
       const ors = [];
       while (ops.length && regex[ops[ops.length - 1]] === '|') ors.push(ops.pop());
-      lp = ops.pop();
+      // guard against a stray/unmatched ')' in malformed input — fall back
+      // to treating this position as its own group rather than crashing
+      lp = ops.length ? ops.pop() : i;
       for (const or of ors) { eps[lp].push(or + 1); eps[or].push(i); }
     }
     if (i < M - 1 && regex[i + 1] === '*') { eps[lp].push(i + 1); eps[i + 1].push(lp); }
@@ -68,8 +70,12 @@ function epsClosure(states, eps) {
 }
 
 function runNFA({ regex, text }) {
-  const M   = regex.length;
-  const eps = buildNFAEps(regex);
+  // the Kleene construction only wires up a top-level '|' when it's
+  // enclosed in a matching pair of parens (that's how the ')' handler
+  // resolves it) — wrap the whole pattern so "a|b" works, not just "(a|b)"
+  const padded = '(' + (regex || '') + ')';
+  const M   = padded.length;
+  const eps = buildNFAEps(padded);
   const steps = [];
 
   const push = (line, desc, pos, activeStates, phase, accepted = null) => steps.push({
@@ -77,7 +83,7 @@ function runNFA({ regex, text }) {
     activeEdge: null, activeNode: null,
     treeEdges: new Set(), visitedNodes: new Set(), rejected: new Set(),
     state: {
-      regex, text, M,
+      regex: padded, text, M,
       pos,
       activeStates: [...activeStates],
       phase,
@@ -93,7 +99,7 @@ function runNFA({ regex, text }) {
     const c = text[i];
     const matched = new Set();
     for (const v of current) {
-      if (v < M && (regex[v] === c || regex[v] === '.')) matched.add(v + 1);
+      if (v < M && (padded[v] === c || padded[v] === '.')) matched.add(v + 1);
     }
     push(26, `'${c}': match transitions → {${[...matched].join(',') || '∅'}}`, i, matched, 'match');
 

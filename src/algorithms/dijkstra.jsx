@@ -33,11 +33,18 @@ function runDijkstra(graph, { source, directed }) {
   const visited = new Set();
   const pq = new Map();
   const steps = [];
+  // Dijkstra's correctness relies on non-negative weights; the UI lets
+  // edges be edited freely, so warn rather than silently return a
+  // possibly-wrong shortest-paths tree.
+  const warning = graph.edges.some(e => e.weight < 0)
+    ? 'This graph has a negative edge weight — Dijkstra assumes non-negative weights, so the result may be wrong (use Bellman-Ford instead)'
+    : null;
 
   const snapState = (extra) => ({
     distTo: new Map(distTo),
     edgeTo: new Map(edgeTo),
     pq: [...pq.entries()].sort((a, b) => a[1] - b[1]).map(([k, v]) => ({ v: k, d: v })),
+    warning,
     ...extra,
   });
 

@@ -57,6 +57,17 @@ function runTopological(graph) {
   const finalOrder = [...order].reverse();
   push(5, `topological order: ${finalOrder.join(' → ')}`);
   steps[steps.length - 1].state.finalOrder = finalOrder;
+
+  // reverse-postorder is only a valid topological order on a DAG; verify it
+  // respects every edge, since this DFS never checks for cycles up front
+  const posOf = new Map(finalOrder.map((id, i) => [id, i]));
+  const hasCycle = graph.edges.some(e => posOf.get(e.from) >= posOf.get(e.to));
+  if (hasCycle) {
+    push(5, 'Cycle detected — this digraph is not a DAG, so no valid topological order exists');
+    steps[steps.length - 1].state.finalOrder = finalOrder;
+    steps[steps.length - 1].state.warning = 'Graph has a cycle: the order above does not respect every edge';
+  }
+
   return { steps, code: TOPO_CODE, language: 'java', tableKind: 'topo' };
 }
 

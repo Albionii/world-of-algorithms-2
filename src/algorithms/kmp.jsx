@@ -23,7 +23,12 @@ function runKMP({ text, pattern }) {
   const pat = (pattern || 'ABABAC').toUpperCase();
   const txt = (text || 'AABABACAABABACAA').toUpperCase();
   const M = pat.length, N = txt.length;
-  const R = 256;
+  // alphabet size — cover every character actually present so dfa[c] is
+  // never accessed out of bounds (a fixed R=256 crashes on non-Latin-1 input)
+  let maxCode = 255;
+  for (let k = 0; k < M; k++) maxCode = Math.max(maxCode, pat.charCodeAt(k));
+  for (let k = 0; k < N; k++) maxCode = Math.max(maxCode, txt.charCodeAt(k));
+  const R = maxCode + 1;
 
   const dfa = Array.from({ length: R }, () => new Array(M).fill(0));
   if (M > 0) {

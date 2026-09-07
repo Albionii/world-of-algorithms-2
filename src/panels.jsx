@@ -1,40 +1,57 @@
 /* Side-panel tables, code drawer with Java highlighting, Boyer-Moore string stage. */
 
+function WarningBanner({ text }) {
+  if (!text) return null;
+  return (
+    <div style={{
+      marginBottom: 12, padding: '8px 10px',
+      border: '1px solid var(--accent)', borderRadius: 4,
+      color: 'var(--accent)', fontFamily: 'var(--font-mono)',
+      fontSize: '1.05rem', lineHeight: 1.4,
+    }}>
+      ⚠ {text}
+    </div>
+  );
+}
+
 function TableDistEdge({ step, graph, source, withDist = true }) {
   const ids = [...graph.nodes].map(n => n.id).sort((a, b) => a - b);
   const distTo = step.state.distTo || new Map();
   const edgeTo = step.state.edgeTo || new Map();
   return (
-    <table className="atable">
-      <thead>
-        <tr>
-          <th></th>
-          <th>edgeTo[]</th>
-          {withDist && <th>distTo[]</th>}
-        </tr>
-      </thead>
-      <tbody>
-        {ids.map(id => {
-          const isSrc = id === source;
-          const isActive = step.activeNode === id;
-          const eid = edgeTo.get(id);
-          const e = eid != null ? graph.edges.find(x => x.id === eid) : null;
-          return (
-            <tr key={id} className={isActive ? 'active' : ''}>
-              <td className="idx">{id}</td>
-              <td className={!e ? 'faint' : ''}>
-                {isSrc ? '—' : e ? `${e.from}→${e.to}` : '—'}
-              </td>
-              {withDist && (
-                <td className={distTo.get(id) === Infinity ? 'faint' : ''}>
-                  {isSrc ? '0.0' : window.fmtNum(distTo.get(id))}
+    <div>
+      <WarningBanner text={step.state.warning} />
+      <table className="atable">
+        <thead>
+          <tr>
+            <th></th>
+            <th>edgeTo[]</th>
+            {withDist && <th>distTo[]</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {ids.map(id => {
+            const isSrc = id === source;
+            const isActive = step.activeNode === id;
+            const eid = edgeTo.get(id);
+            const e = eid != null ? graph.edges.find(x => x.id === eid) : null;
+            return (
+              <tr key={id} className={isActive ? 'active' : ''}>
+                <td className="idx">{id}</td>
+                <td className={!e ? 'faint' : ''}>
+                  {isSrc ? '—' : e ? `${e.from}→${e.to}` : '—'}
                 </td>
-              )}
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+                {withDist && (
+                  <td className={distTo.get(id) === Infinity ? 'faint' : ''}>
+                    {isSrc ? '0.0' : window.fmtNum(distTo.get(id))}
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -112,6 +129,7 @@ function TableTopo({ step }) {
   const finalOrder = step.state.finalOrder;
   return (
     <div>
+      <WarningBanner text={step.state.warning} />
       <div style={{ marginBottom: 12, fontFamily: 'var(--font-mono)', fontSize: '1.2rem', color: 'var(--ink-soft)' }}>
         <div style={{ color: 'var(--ink-faint)', letterSpacing: '0.06em', textTransform: 'uppercase', fontSize: '1.0rem', marginBottom: 4 }}>Post-order stack</div>
         {order.length === 0 ? <span style={{ color: 'var(--ink-faint)' }}>(empty)</span> : order.join(', ')}
@@ -365,7 +383,7 @@ function TablePrimEager({ step, graph }) {
       </thead>
       <tbody>
         {ids.map(id => {
-          const isRoot = id === (step.state.startNode ?? sortedIds[0]);
+          const isRoot = id === (step.state.startNode ?? ids[0]);
           const isActive = step.activeNode === id;
           const eid = edgeTo.get(id);
           const e = eid != null ? graph.edges.find(x => x.id === eid) : null;

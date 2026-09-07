@@ -453,7 +453,7 @@ button { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: 168px 1fr;
   gap: 14px;
-  align-items: baseline;
+  align-items: center;
   font-size: 1.35rem;
   line-height: 1.5;
   color: var(--ink);
@@ -462,7 +462,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--font-mono);
   font-size: 1.15rem;
   color: var(--ink-soft);
-  display: flex; flex-wrap: wrap; gap: 4px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
 }
 .help-key .k {
   display: inline-block;

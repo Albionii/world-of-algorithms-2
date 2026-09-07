@@ -25,6 +25,7 @@ function runBellmanFord(graph, { source, directed }) {
   const edgeTo = new Map();
   const treeEdges = new Set();
   const steps = [];
+  let warning = null;
 
   const push = (line, desc, extra = {}) => steps.push({
     line, desc,
@@ -33,7 +34,7 @@ function runBellmanFord(graph, { source, directed }) {
     treeEdges: new Set(treeEdges),
     visitedNodes: new Set(),
     rejected: new Set(),
-    state: { distTo: new Map(distTo), edgeTo: new Map(edgeTo), pass: extra.pass ?? 0 },
+    state: { distTo: new Map(distTo), edgeTo: new Map(edgeTo), pass: extra.pass ?? 0, warning },
   });
 
   for (const n of graph.nodes) distTo.set(n.id, Infinity);
@@ -65,6 +66,24 @@ function runBellmanFord(graph, { source, directed }) {
       break;
     }
   }
+
+  // Bellman-Ford only guarantees correct distances after V-1 passes if
+  // there's no negative cycle reachable from the source. One more check
+  // pass tells us whether that assumption actually held.
+  let stillRelaxes = false;
+  for (const node of [...graph.nodes].sort((a, b) => a.id - b.id)) {
+    const v = node.id;
+    if (distTo.get(v) === Infinity) continue;
+    for (const e of neighborsSorted(adj, v)) {
+      if (distTo.get(v) + e.w < distTo.get(e.to) - 1e-9) { stillRelaxes = true; break; }
+    }
+    if (stillRelaxes) break;
+  }
+  if (stillRelaxes) {
+    warning = 'Negative cycle reachable from the source — shortest paths are undefined; distTo[]/edgeTo[] above are not meaningful';
+    push(8, warning);
+  }
+
   return { steps, code: BF_CODE, language: 'java', tableKind: 'distEdge' };
 }
 
